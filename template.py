@@ -1,16 +1,19 @@
-def task1(fname):
+def read_data(fname):
     with open(fname) as file:
         lines = file.readlines()
+    return lines
+
+def task1(fname):
+    lines = read_data(fname)
 
 
 def task2(fname):
-    with open(fname) as file:
-        lines = file.readlines()
+    lines = read_data(fname)
 
 
 
 def main():
-    fname = "2026/dayN/test.txt"
+    fname = "2026/day1/test.txt"
     task1(fname)
     task2(fname)
 
