@@ -1,6 +1,6 @@
 def read_data(fname):
     with open(fname) as file:
-        lines = file.readlines()
+        lines = [line.removesuffix("\n") for line in file]
     return lines
 
 def task1(fname):
