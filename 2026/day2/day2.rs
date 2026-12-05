@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use aoc::read_lines;
 
 const MAP: &[u8] = "roygbv".as_bytes();
@@ -11,8 +13,10 @@ fn node_distance(a: usize, b: usize) -> usize{
 }
 
 fn silver(){
-    let path = "2026/day2/input.txt";
-    let lines = read_lines(path);
+    let use_test = std::env::args().nth(1).as_deref() == Some("test");
+    let filename = if use_test { "test.txt" } else { "input.txt" };
+    let path  = Path::new(file!()).parent().unwrap().join(filename);
+    let lines = read_lines(&path);
     for line in lines {
         let mut prev_node: usize = 0;
         let mut d: usize = 0;
@@ -29,8 +33,10 @@ fn silver(){
 }
 
 fn gold(){
-    let path = "2026/day2/input.txt";
-    let lines = read_lines(path);
+    let use_test = std::env::args().nth(1).as_deref() == Some("test");
+    let filename = if use_test { "test.txt" } else { "input.txt" };
+    let path  = Path::new(file!()).parent().unwrap().join(filename);
+    let lines = read_lines(&path);
     for line in lines {
         let mut program: Vec<usize> = Vec::new();
         for char in line.as_bytes() {

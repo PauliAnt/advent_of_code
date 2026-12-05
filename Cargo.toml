@@ -54,5 +54,3 @@ path = "2026/day11/day11.rs"
 name = "day12"
 path = "2026/day12/day12.rs"
 
-[dependencies]
-itertools = "0.15.0"

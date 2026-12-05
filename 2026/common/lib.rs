@@ -4,11 +4,11 @@ pub fn read_lines(path: &PathBuf) -> Vec<String> {
     std::fs::read_to_string(path).unwrap().lines().map(String::from).collect()
 }
 
-pub fn parse_nums(line: &String) -> Vec<usize> {
+pub fn parse_nums(line: &str) -> Vec<usize> {
     let nums: Vec<usize> = line.split_whitespace()
         .map(|s| s.parse().unwrap())
         .collect();
-    return nums
+    nums
 }
 
 pub fn parse_grid(line: &String, mapping: &[u8]) -> Vec<usize>{
@@ -20,7 +20,7 @@ pub fn parse_grid(line: &String, mapping: &[u8]) -> Vec<usize>{
     .collect::<Option<Vec<usize>>>()
     .unwrap();
 
-    return chars
+    chars
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

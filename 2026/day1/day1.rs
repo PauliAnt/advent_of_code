@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use aoc::read_lines;
 
 fn get_order(nums: Vec<u32>) -> (Vec<usize>, Vec<usize>, Vec<u32>) {
@@ -18,8 +20,10 @@ fn get_order(nums: Vec<u32>) -> (Vec<usize>, Vec<usize>, Vec<u32>) {
 }
 
 fn silver() {
-    let path = "2026/day1/input.txt";
-    let lines = read_lines(path);
+    let use_test = std::env::args().nth(1).as_deref() == Some("test");
+    let filename = if use_test { "test.txt" } else { "input.txt" };
+    let path  = Path::new(file!()).parent().unwrap().join(filename);
+    let lines = read_lines(&path);
 
     let mut nums: Vec<u32> = lines.iter().map(|v| v.parse::<u32>().unwrap()).collect();
     nums.sort();
@@ -33,8 +37,10 @@ fn silver() {
 }
 
 fn gold() {
-    let path = "2026/day1/input.txt";
-    let lines = read_lines(path);
+    let use_test = std::env::args().nth(1).as_deref() == Some("test");
+    let filename = if use_test { "test.txt" } else { "input.txt" };
+    let path  = Path::new(file!()).parent().unwrap().join(filename);
+    let lines = read_lines(&path);
 
     let mut nums: Vec<u32> = lines.iter().map(|v| v.parse::<u32>().unwrap()).collect();
     nums.sort();
