@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::{collections::VecDeque, path::PathBuf};
 
 pub fn read_lines(path: &PathBuf) -> Vec<String> {
     std::fs::read_to_string(path).unwrap().lines().map(String::from).collect()
@@ -19,9 +19,10 @@ pub fn parse_grid(line: &String, mapping: &[u8]) -> Vec<usize>{
     .map(|v| mapping.iter().position(|k| k == v))
     .collect::<Option<Vec<usize>>>()
     .unwrap();
-
+    
     chars
 }
+
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Grid {

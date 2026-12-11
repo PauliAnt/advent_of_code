@@ -55,5 +55,9 @@ name = "day12"
 path = "2026/day12/day12.rs"
 
 [dependencies]
+itertools = "0.15.0"
 nalgebra = "0.35.0"
+perf = "0.0.2"
 
+[profile.release]
+debug = true
